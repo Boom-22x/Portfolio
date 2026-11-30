@@ -1,0 +1,5 @@
+node_modules/
+dist/
+__MACOSX/
+Archive.zip
+.DS_Store
