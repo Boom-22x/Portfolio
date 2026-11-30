@@ -66,8 +66,9 @@ function ParticlePortrait({src}) {
       if(disposed)return;frame=requestAnimationFrame(draw);if(now-lastDraw<(reduced?1000/24:1000/36))return;lastDraw=now;if(!width||!height||!particles.length)return;
       const influence=influenceRef.current;const blend=reduced?(blendRef.current=influence):(blendRef.current+=(influence-blendRef.current)*.045);
       ctx.clearRect(0,0,width,height);
-      const scale=Math.min(width*.70/portrait.naturalWidth,height*.80/portrait.naturalHeight);
-      const imageW=portrait.naturalWidth*scale,imageH=portrait.naturalHeight*scale,left=(width-imageW)/2,top=(height-imageH)/2;
+      const mobile=window.matchMedia('(max-width:650px)').matches;
+      const scale=mobile?Math.min(width*.36/portrait.naturalWidth,height*.64/portrait.naturalHeight):Math.min(width*.70/portrait.naturalWidth,height*.80/portrait.naturalHeight);
+      const imageW=portrait.naturalWidth*scale,imageH=portrait.naturalHeight*scale,left=mobile?width*.10:(width-imageW)/2,top=mobile?height*.82-imageH:(height-imageH)/2;
       const photoReveal=smooth(.4,.76,blend);
       if(photoReveal>.001){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=photoReveal;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(portrait,left,top,imageW,imageH);ctx.globalAlpha=1}
       ctx.globalCompositeOperation='lighter';
@@ -103,8 +104,8 @@ function ParticlePortrait({src}) {
   },[src]);
   const update=(event)=>{if(event.pointerType!=='mouse')return;const rect=event.currentTarget.getBoundingClientRect();const x=event.clientX-rect.left,y=event.clientY-rect.top,dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2),distance=Math.hypot(dx,dy),radius=Math.min(rect.width,rect.height)*.55,pointer=pointerRef.current;pointer.vx=x-pointer.x;pointer.vy=y-pointer.y;pointer.x=x;pointer.y=y;const proximity=Math.max(0,Math.min(1,1-distance/radius));influenceRef.current=proximity*proximity*(3-2*proximity);};
   const reset=()=>{influenceRef.current=0;clearTimeout(timerRef.current)};
-  const touchReveal=(event)=>{if(event.pointerType!=='mouse'){setHeld(true);clearTimeout(timerRef.current)}};
-  const touchRelease=(event)=>{if(event.pointerType!=='mouse'){setHeld(false)}};
+  const touchReveal=(event)=>{if(event.pointerType!=='mouse'){clearTimeout(timerRef.current);timerRef.current=setTimeout(()=>{setHeld(true);influenceRef.current=1},180)}};
+  const touchRelease=(event)=>{if(event.pointerType!=='mouse'){clearTimeout(timerRef.current);setHeld(false);reset()}};
   return <div className={`art art--portrait${held?' art--held':''}`} onPointerMove={update} onPointerLeave={event=>{if(event.pointerType==='mouse')reset()}} onPointerDown={touchReveal} onPointerUp={touchRelease} onPointerCancel={touchRelease}><canvas ref={canvasRef} className="art__canvas" role="img" aria-label="A portrait formed from moving sand-like particles"/><div className="art__glow"/><img className="art__mobile-photo" src={src} alt="Yanaphat Phongsungnoen"/><small>MOVE TO REVEAL<br/>CURIOUS BY NATURE</small><b>INTERACTIVE PORTRAIT</b></div>;
 }
 function App(){

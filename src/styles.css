@@ -184,7 +184,7 @@ html{scroll-padding-top:100px}
 .art__mobile-photo{display:none}
 @media(max-width:650px){
   .art--portrait{z-index:3}
-  .art__mobile-photo{display:block;position:absolute;z-index:4;right:54%;bottom:18%;width:30%;aspect-ratio:.73;object-fit:cover;object-position:center top;border:1px solid #ffffff55;box-shadow:0 12px 34px #0009;opacity:0;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease;pointer-events:none}
+  .art__mobile-photo{display:block;position:absolute;z-index:4;right:54%;bottom:18%;width:36%;height:auto;object-fit:cover;object-position:center top;border:1px solid #ffffff66;box-shadow:0 12px 34px #0009;filter:brightness(1.18) contrast(1.06);opacity:0;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease;pointer-events:none}
   .art--portrait.art--held .art__mobile-photo{opacity:1;transform:translateY(0)}
 }
 .scroll-reveal{opacity:0;transform:translate3d(0,26px,0);filter:blur(2px);transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1),filter .68s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform,filter}
