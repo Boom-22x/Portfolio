@@ -36,8 +36,7 @@ function ProjectGallery({images,name}) {
   </div>;
 }
 function ParticlePortrait({src}) {
-  const [held,setHeld]=useState(false);
-  const canvasRef=useRef(null), influenceRef=useRef(0), blendRef=useRef(0), timerRef=useRef(null), pointerRef=useRef({x:-1000,y:-1000,vx:0,vy:0});
+  const canvasRef=useRef(null), influenceRef=useRef(0), blendRef=useRef(0), pointerRef=useRef({x:-1000,y:-1000,vx:0,vy:0});
   useEffect(()=>{
     const canvas=canvasRef.current,ctx=canvas?.getContext('2d'); if(!canvas||!ctx)return;
     let width=0,height=0,particles=[],frame=0,disposed=false,lastDraw=0;
@@ -100,13 +99,17 @@ function ParticlePortrait({src}) {
       }
     };
     frame=requestAnimationFrame(draw);
-    return()=>{disposed=true;cancelAnimationFrame(frame);resizeObserver.disconnect();clearTimeout(timerRef.current)};
+    return()=>{disposed=true;cancelAnimationFrame(frame);resizeObserver.disconnect()};
   },[src]);
   const update=(event)=>{if(event.pointerType!=='mouse')return;const rect=event.currentTarget.getBoundingClientRect();const x=event.clientX-rect.left,y=event.clientY-rect.top,dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2),distance=Math.hypot(dx,dy),radius=Math.min(rect.width,rect.height)*.55,pointer=pointerRef.current;pointer.vx=x-pointer.x;pointer.vy=y-pointer.y;pointer.x=x;pointer.y=y;const proximity=Math.max(0,Math.min(1,1-distance/radius));influenceRef.current=proximity*proximity*(3-2*proximity);};
-  const reset=()=>{influenceRef.current=0;clearTimeout(timerRef.current)};
-  const touchReveal=(event)=>{if(event.pointerType!=='mouse'){clearTimeout(timerRef.current);timerRef.current=setTimeout(()=>{setHeld(true);influenceRef.current=1},180)}};
-  const touchRelease=(event)=>{if(event.pointerType!=='mouse'){clearTimeout(timerRef.current);setHeld(false);reset()}};
-  return <div className={`art art--portrait${held?' art--held':''}`} onPointerMove={update} onPointerLeave={event=>{if(event.pointerType==='mouse')reset()}} onPointerDown={touchReveal} onPointerUp={touchRelease} onPointerCancel={touchRelease}><canvas ref={canvasRef} className="art__canvas" role="img" aria-label="A portrait formed from moving sand-like particles"/><div className="art__glow"/><img className="art__mobile-photo" src={src} alt="Yanaphat Phongsungnoen"/><small>MOVE TO REVEAL<br/>CURIOUS BY NATURE</small><b>INTERACTIVE PORTRAIT</b></div>;
+  const reset=()=>{influenceRef.current=0};
+  return <div className="art art--portrait" onPointerMove={update} onPointerLeave={event=>{if(event.pointerType==='mouse')reset()}}><canvas ref={canvasRef} className="art__canvas" role="img" aria-label="A portrait formed from moving sand-like particles"/><div className="art__glow"/><MobilePortraitFrame src={src}/><small>MOVE TO REVEAL<br/>CURIOUS BY NATURE</small><b>INTERACTIVE PORTRAIT</b></div>;
+}
+function MobilePortraitFrame({src}) {
+  const [tilt,setTilt]=useState({x:0,y:0});
+  const move=(event)=>{if(event.pointerType==='mouse'&&!event.buttons)return;const rect=event.currentTarget.getBoundingClientRect();setTilt({x:((event.clientX-rect.left)/rect.width-.5)*12,y:((event.clientY-rect.top)/rect.height-.5)*-12})};
+  const reset=()=>setTilt({x:0,y:0});
+  return <div className="mobile-portrait-frame" onPointerMove={move} onPointerLeave={reset} onPointerUp={reset} onPointerCancel={reset} style={{'--portrait-tilt-x':`${tilt.x}deg`,'--portrait-tilt-y':`${tilt.y}deg`}} aria-label="Yanaphat portrait frame, drag to tilt"><div className="mobile-portrait-frame__object"><div className="mobile-portrait-frame__mat"><img src={src} alt="Yanaphat Phongsungnoen"/><div className="mobile-portrait-frame__caption"><span>YANAPHAT</span><small>PORTRAIT&nbsp; / &nbsp;01</small></div></div><i className="mobile-portrait-frame__mark"/></div></div>;
 }
 function App(){
   const [lang,setLang]=useState('en'),[loading,setLoading]=useState(true),[menu,setMenu]=useState(false),[activeActivity,setActiveActivity]=useState(0); const t=content[lang];
