@@ -181,6 +181,12 @@ html{scroll-padding-top:100px}
 .art--portrait>b{right:1%;top:15%;text-align:right}
 @media(max-width:900px) and (min-width:651px){.art--portrait{opacity:.9}}
 @media(max-width:650px){.art--portrait{right:-25vw;width:84vw;height:84vw;top:auto;bottom:5vw;transform:none;opacity:.72}.art--portrait>small{bottom:6%}.art--portrait>b{top:5%}}
+.art__mobile-photo{display:none}
+@media(max-width:650px){
+  .art--portrait{z-index:3}
+  .art__mobile-photo{display:block;position:absolute;z-index:4;right:40%;bottom:18%;width:40%;aspect-ratio:.73;object-fit:cover;object-position:center top;border:1px solid #ffffff55;box-shadow:0 12px 34px #0009;opacity:0;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease;pointer-events:none}
+  .art--portrait.art--held .art__mobile-photo{opacity:1;transform:translateY(0)}
+}
 .scroll-reveal{opacity:0;transform:translate3d(0,26px,0);filter:blur(2px);transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1),filter .68s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform,filter}
 .scroll-reveal--visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
 .skill-category:nth-child(2),.project:nth-of-type(2){transition-delay:80ms}

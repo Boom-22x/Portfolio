@@ -36,6 +36,7 @@ function ProjectGallery({images,name}) {
   </div>;
 }
 function ParticlePortrait({src}) {
+  const [held,setHeld]=useState(false);
   const canvasRef=useRef(null), influenceRef=useRef(0), blendRef=useRef(0), timerRef=useRef(null), pointerRef=useRef({x:-1000,y:-1000,vx:0,vy:0});
   useEffect(()=>{
     const canvas=canvasRef.current,ctx=canvas?.getContext('2d'); if(!canvas||!ctx)return;
@@ -102,8 +103,9 @@ function ParticlePortrait({src}) {
   },[src]);
   const update=(event)=>{const rect=event.currentTarget.getBoundingClientRect();const x=event.clientX-rect.left,y=event.clientY-rect.top,dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2),distance=Math.hypot(dx,dy),radius=Math.min(rect.width,rect.height)*.55,pointer=pointerRef.current;pointer.vx=x-pointer.x;pointer.vy=y-pointer.y;pointer.x=x;pointer.y=y;const proximity=Math.max(0,Math.min(1,1-distance/radius));influenceRef.current=proximity*proximity*(3-2*proximity);};
   const reset=()=>{influenceRef.current=0;clearTimeout(timerRef.current)};
-  const touchReveal=(event)=>{if(event.pointerType!=='mouse'){influenceRef.current=1;clearTimeout(timerRef.current);timerRef.current=setTimeout(()=>{influenceRef.current=0},2200)}};
-  return <div className="art art--portrait" onPointerMove={update} onPointerLeave={event=>{if(event.pointerType==='mouse')reset()}} onPointerDown={touchReveal}><canvas ref={canvasRef} className="art__canvas" role="img" aria-label="A portrait formed from moving sand-like particles"/><div className="art__glow"/><small>MOVE TO REVEAL<br/>CURIOUS BY NATURE</small><b>INTERACTIVE PORTRAIT</b></div>;
+  const touchReveal=(event)=>{if(event.pointerType!=='mouse'){setHeld(true);influenceRef.current=1;clearTimeout(timerRef.current)}};
+  const touchRelease=(event)=>{if(event.pointerType!=='mouse'){setHeld(false);reset()}};
+  return <div className={`art art--portrait${held?' art--held':''}`} onPointerMove={update} onPointerLeave={event=>{if(event.pointerType==='mouse')reset()}} onPointerDown={touchReveal} onPointerUp={touchRelease} onPointerCancel={touchRelease}><canvas ref={canvasRef} className="art__canvas" role="img" aria-label="A portrait formed from moving sand-like particles"/><div className="art__glow"/><img className="art__mobile-photo" src={src} alt="Yanaphat Phongsungnoen"/><small>MOVE TO REVEAL<br/>CURIOUS BY NATURE</small><b>INTERACTIVE PORTRAIT</b></div>;
 }
 function App(){
   const [lang,setLang]=useState('en'),[loading,setLoading]=useState(true),[menu,setMenu]=useState(false),[activeActivity,setActiveActivity]=useState(0); const t=content[lang];
