@@ -29,6 +29,7 @@ html{scroll-padding-top:100px}
 .tech-stack__content{display:grid;grid-template-columns:1fr 2fr;gap:50px;margin-top:42px}
 .tech-stack__content>svg{color:var(--accent);width:32px;height:32px}
 .tech-stack__content h2{font-size:clamp(25px,3vw,38px);font-weight:500;letter-spacing:-.05em;margin:0 0 22px}
+.mobile-portrait-frame{display:none}
 @media(max-width:650px){
   html{scroll-padding-top:78px}
   .topbar{height:65px}
@@ -192,7 +193,6 @@ html{scroll-padding-top:100px}
   .mobile-portrait-frame__caption small{font:5px var(--mono);color:#a1a59d}
   .mobile-portrait-frame__mark{position:absolute;left:-6px;top:13px;width:3px;height:27px;background:var(--accent);box-shadow:0 0 10px #c7f36b55;transform:translateZ(13px)}
 }
-.mobile-portrait-frame{display:none}
 .scroll-reveal{opacity:0;transform:translate3d(0,26px,0);filter:blur(2px);transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1),filter .68s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform,filter}
 .scroll-reveal--visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
 .skill-category:nth-child(2),.project:nth-of-type(2){transition-delay:80ms}
