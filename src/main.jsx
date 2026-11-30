@@ -101,10 +101,10 @@ function ParticlePortrait({src}) {
     frame=requestAnimationFrame(draw);
     return()=>{disposed=true;cancelAnimationFrame(frame);resizeObserver.disconnect();clearTimeout(timerRef.current)};
   },[src]);
-  const update=(event)=>{const rect=event.currentTarget.getBoundingClientRect();const x=event.clientX-rect.left,y=event.clientY-rect.top,dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2),distance=Math.hypot(dx,dy),radius=Math.min(rect.width,rect.height)*.55,pointer=pointerRef.current;pointer.vx=x-pointer.x;pointer.vy=y-pointer.y;pointer.x=x;pointer.y=y;const proximity=Math.max(0,Math.min(1,1-distance/radius));influenceRef.current=proximity*proximity*(3-2*proximity);};
+  const update=(event)=>{if(event.pointerType!=='mouse')return;const rect=event.currentTarget.getBoundingClientRect();const x=event.clientX-rect.left,y=event.clientY-rect.top,dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2),distance=Math.hypot(dx,dy),radius=Math.min(rect.width,rect.height)*.55,pointer=pointerRef.current;pointer.vx=x-pointer.x;pointer.vy=y-pointer.y;pointer.x=x;pointer.y=y;const proximity=Math.max(0,Math.min(1,1-distance/radius));influenceRef.current=proximity*proximity*(3-2*proximity);};
   const reset=()=>{influenceRef.current=0;clearTimeout(timerRef.current)};
-  const touchReveal=(event)=>{if(event.pointerType!=='mouse'){setHeld(true);influenceRef.current=1;clearTimeout(timerRef.current)}};
-  const touchRelease=(event)=>{if(event.pointerType!=='mouse'){setHeld(false);reset()}};
+  const touchReveal=(event)=>{if(event.pointerType!=='mouse'){setHeld(true);clearTimeout(timerRef.current)}};
+  const touchRelease=(event)=>{if(event.pointerType!=='mouse'){setHeld(false)}};
   return <div className={`art art--portrait${held?' art--held':''}`} onPointerMove={update} onPointerLeave={event=>{if(event.pointerType==='mouse')reset()}} onPointerDown={touchReveal} onPointerUp={touchRelease} onPointerCancel={touchRelease}><canvas ref={canvasRef} className="art__canvas" role="img" aria-label="A portrait formed from moving sand-like particles"/><div className="art__glow"/><img className="art__mobile-photo" src={src} alt="Yanaphat Phongsungnoen"/><small>MOVE TO REVEAL<br/>CURIOUS BY NATURE</small><b>INTERACTIVE PORTRAIT</b></div>;
 }
 function App(){
