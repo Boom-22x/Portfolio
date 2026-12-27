@@ -106,10 +106,10 @@ function ParticlePortrait({src}) {
   return <div className="art art--portrait" onPointerMove={update} onPointerLeave={event=>{if(event.pointerType==='mouse')reset()}}><canvas ref={canvasRef} className="art__canvas" role="img" aria-label="A portrait formed from moving sand-like particles"/><div className="art__glow"/><MobilePortraitFrame src={src}/><small>MOVE TO REVEAL<br/>CURIOUS BY NATURE</small><b>INTERACTIVE PORTRAIT</b></div>;
 }
 function MobilePortraitFrame({src}) {
-  const [tilt,setTilt]=useState({x:0,y:0});
+  const [tilt,setTilt]=useState({x:0,y:0}),[open,setOpen]=useState(false);
   const move=(event)=>{if(event.pointerType==='mouse'&&!event.buttons)return;const rect=event.currentTarget.getBoundingClientRect();setTilt({x:((event.clientX-rect.left)/rect.width-.5)*12,y:((event.clientY-rect.top)/rect.height-.5)*-12})};
   const reset=()=>setTilt({x:0,y:0});
-  return <div className="mobile-portrait-frame" onPointerMove={move} onPointerLeave={reset} onPointerUp={reset} onPointerCancel={reset} style={{'--portrait-tilt-x':`${tilt.x}deg`,'--portrait-tilt-y':`${tilt.y}deg`}} aria-label="Yanaphat portrait frame, drag to tilt"><div className="mobile-portrait-frame__object"><div className="mobile-portrait-frame__mat"><img src={src} alt="Yanaphat Phongsungnoen"/><div className="mobile-portrait-frame__caption"><span>YANAPHAT</span><small>PORTRAIT&nbsp; / &nbsp;01</small></div></div><i className="mobile-portrait-frame__mark"/></div></div>;
+  return <div className={`folder-portrait${open?' is-open':''}`} onPointerMove={move} onPointerLeave={reset} onPointerUp={reset} onPointerCancel={reset} style={{'--portrait-tilt-x':`${tilt.x}deg`,'--portrait-tilt-y':`${tilt.y}deg`}}><div className="folder-portrait__scene"><img className="folder-portrait__photo" src={src} alt="Yanaphat Phongsungnoen"/><div className="folder-portrait__back"/><button className="folder-portrait__front" type="button" onClick={()=>setOpen(!open)} aria-label={open?'Close portrait':'Open portrait'}><span className="folder-portrait__lip"/></button><span className="folder-portrait__index">01 / PORTRAIT</span></div></div>;
 }
 function App(){
   const [lang,setLang]=useState('en'),[loading,setLoading]=useState(true),[menu,setMenu]=useState(false),[activeActivity,setActiveActivity]=useState(0); const t=content[lang];
