@@ -216,3 +216,22 @@ html{scroll-padding-top:100px}
 .subhead .education-cap-icon{width:21px;height:21px;fill:currentColor;stroke:none;flex:none}
 .journey__activities>.subhead h2{font-size:clamp(20px,1.5vw,24px);font-weight:600;letter-spacing:-.02em}
 @media(max-width:650px){.journey__activities>.subhead h2{font-size:21px}}
+
+/* Light portfolio theme */
+:root{--bg:#f4f3ed;--text:#20231d;--muted:#686c63;--line:#d8d9d0;--accent:#718a3b;color:var(--text);background:var(--bg)}
+body{background:#f4f3ed;color:#20231d}
+.loader{background:#f4f3ed;color:#20231d}.loader__brand,.loader__bottom{color:#565b50}.loader__orb{border-color:#bcc3ae}.loader__progress{background:#dedfd7}
+.topbar{background:rgba(244,243,237,.9);border-color:#20231d14}.wordmark i,.nav a,.language,.menu{color:#595d55}.nav a:hover,.language:hover{color:#718a3b}
+.grid{background-image:linear-gradient(#20231d0a 1px,transparent 1px),linear-gradient(90deg,#20231d0a 1px,transparent 1px)}
+.hero h1 span{color:#7c8178}.hero__intro,.hero__bottom>span,.eyebrow,.hero h1 sup{color:#646960}.hero__skill-pills span{border-color:#cdd1c5;color:#34382f}
+.projects,.skills,.skill-overview,.tech-stack{background:#e9eae2;border-color:#d6d8ce}.project-list{border-color:#c9ccc1}.project{border-color:#c9ccc1}.project__info p,.project__meta,.projects__heading>p{color:#5e6359}.project__info h3{color:#20231d}.project__art.mint{background:radial-gradient(ellipse,#dce7cc,#c3cfb3 50%,#aeb99e)}.project__art.lilac{background:radial-gradient(ellipse,#e0d9eb,#c8c0d4 50%,#aaa3b4)}.project__art.peach{background:radial-gradient(ellipse,#f0ddcf,#dac4b4 50%,#bca99a)}
+.project__art.project-gallery{background:#fff;border-color:#d6d8ce}.project-gallery>span.project-gallery__count{background:#20231ddd}.project-gallery__count i{color:#dedfd7}
+.skill-category,.activity,.certificate{background:#f7f7f2;border-color:#d2d5ca}.skill-category h3,.timeline small,.activity small{color:#666b61}.pills span{border-color:#cdd1c5;color:#393d34}.timeline,.activity{border-color:#d1d4ca}.timeline h3,.activity h3{color:#20231d}.timeline p,.activity p,.certificate p{color:#5e6359}
+.subhead{border-color:#d1d4ca}.subhead h2{color:#20231d}.contact__grid>div:first-child>p:last-child,.contact__links small{color:#62675e}.contact__links a,.contact__links a:first-child{border-color:#d1d4ca}.contact__links a>i{border-color:#c6cbbd}footer{border-color:#d1d4ca;color:#656a61}
+.mobile-portrait-frame{display:block;position:absolute;z-index:4;right:7vw;top:50%;bottom:auto;width:min(27vw,350px);perspective:1000px;touch-action:pan-y;cursor:grab;transform:translateY(-44%)}
+.mobile-portrait-frame__object:before{background:linear-gradient(145deg,#d2d4c9,#fdfcf7 55%,#bfc3b6);border-color:#a9ad9f;box-shadow:0 0 0 1px #f4f3ed}
+.mobile-portrait-frame__mat{padding:9px 9px 0;background:linear-gradient(135deg,#fff,#e5e6dc 45%,#cdd0c4);border-color:#b5b9ad;box-shadow:inset 0 0 0 1px #fff,0 0 0 1px #f4f3ed}
+.mobile-portrait-frame__mat img{aspect-ratio:.78;filter:brightness(1.08) contrast(1.03)}
+.mobile-portrait-frame__caption{height:34px;color:#34382f;font-size:9px}.mobile-portrait-frame__caption small{font-size:7px;color:#676c61}
+@media(max-width:900px) and (min-width:651px){.mobile-portrait-frame{width:32vw;right:2vw}}
+@media(max-width:650px){.hero{background:#f4f3ed}.mobile-portrait-frame{right:41%;bottom:1%;top:auto;width:40%;transform:none}.mobile-portrait-frame__mat{padding:5px 5px 0}.mobile-portrait-frame__caption{height:21px;font-size:6px}.mobile-portrait-frame__caption small{font-size:5px}}
