@@ -244,7 +244,7 @@ body{background:#f4f3ed;color:#20231d}
 .folder-portrait__lip{position:absolute;inset:0 0 auto;height:12%;border-bottom:1px solid #a9e4f5aa}
 .folder-portrait__photo{position:absolute;z-index:1;left:13%;top:-15%;width:74%;height:88%;object-fit:cover;object-position:center top;border:5px solid #faf9f3;background:#fff;box-shadow:0 12px 24px #18292135;transform:translateZ(3px);transition:top .55s cubic-bezier(.2,.72,.18,1),transform .55s cubic-bezier(.2,.72,.18,1);filter:brightness(1.08)}
 .folder-portrait__index{position:absolute;z-index:4;right:3%;bottom:-8%;font:8px var(--mono);letter-spacing:.12em;color:#60665a}
-.folder-portrait:hover .folder-portrait__photo,.folder-portrait:focus-within .folder-portrait__photo{top:-25%;transform:translateZ(28px)}
+.folder-portrait:hover .folder-portrait__photo,.folder-portrait:focus-within .folder-portrait__photo{top:-20%;transform:translateZ(28px)}
 .folder-portrait.is-open .folder-portrait__photo{z-index:3;top:2%;transform:translateZ(60px);box-shadow:0 22px 38px #15251c45}
 .folder-portrait.is-open .folder-portrait__front{transform:translateZ(8px) rotateX(-2deg)}
 @media(max-width:900px) and (min-width:651px){.folder-portrait{width:32vw;right:3vw}}
